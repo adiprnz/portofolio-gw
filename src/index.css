@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #f1f1f1;
+  --color-dark: #1c1d20;
+  --color-accent: #455ce9;
+
+  --font-display: "Satoshi", sans-serif;
+}
+
+html {
+  scroll-behavior: initial;
+}
+
+body {
+  @apply bg-background text-dark font-display antialiased overflow-x-hidden;
+  cursor: default;
+}
+
+/* Custom text selection to match the theme */
+::selection {
+  background-color: var(--color-dark);
+  color: var(--color-background);
+}
+
+/* Optional custom scrollbar hiding for cleaner look */
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Grain / Film Noise Overlay ──────────────────────────────
+   A fixed SVG-noise pseudo-element layered above everything.
+   pointer-events:none ensures it never blocks clicks.
+   mix-blend-mode:soft-light blends naturally on both light/dark.
+   ─────────────────────────────────────────────────────────── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.048;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  animation: grain 0.5s steps(1) infinite;
+  will-change: transform;
+}
+
+@keyframes grain {
+  0% {
+    transform: translate(0, 0);
+  }
+
+  10% {
+    transform: translate(-3%, -4%);
+  }
+
+  20% {
+    transform: translate(-7%, 2%);
+  }
+
+  30% {
+    transform: translate(3%, -6%);
+  }
+
+  40% {
+    transform: translate(-4%, 7%);
+  }
+
+  50% {
+    transform: translate(-5%, -3%);
+  }
+
+  60% {
+    transform: translate(6%, 3%);
+  }
+
+  70% {
+    transform: translate(-2%, 8%);
+  }
+
+  80% {
+    transform: translate(7%, -4%);
+  }
+
+  90% {
+    transform: translate(-6%, 5%);
+  }
+
+  100% {
+    transform: translate(4%, -1%);
+  }
+}
+
+/* ── Scroll Progress Bar ─────────────────────────────────────
+   A 2px line at the very top that fills left→right with scroll.
+   Driven purely by CSS scroll-timeline for zero JS overhead.
+   ─────────────────────────────────────────────────────────── */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 100%;
+  z-index: 10000;
+  pointer-events: none;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: var(--color-accent);
+  box-shadow: 0 0 8px rgba(69, 92, 233, 0.6);
+  will-change: transform;
+}
+
+/* ── Kinetic Parallax — will-change hint ──────────────────── */
+.kinetic-line {
+  will-change: transform;
+}
+
+/* ── Sticky Section Label ─────────────────────────────────── */
+.section-label {
+  position: fixed;
+  left: 1.2rem;
+  top: 50%;
+  transform: translateY(-50%) rotate(180deg);
+  writing-mode: vertical-rl;
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(28, 29, 32, 0.25);
+  pointer-events: none;
+  z-index: 100;
+  transition: opacity 0.4s ease, color 0.4s ease;
+  font-weight: 600;
+}
+
+.section-label.dark {
+  color: rgba(241, 241, 241, 0.3);
+}
